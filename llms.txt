@@ -130,6 +130,14 @@ are those of
 [`MFO()`](https://jorgedelro.github.io/MFO/reference/MFO.md). See
 [`vignette("app", package = "MFO")`](https://jorgedelro.github.io/MFO/articles/app.md).
 
+To try the app without installing anything, open the [in-browser
+version](https://jorgedelro.github.io/MFO/app/): R runs inside your
+browser (WebAssembly), files are processed there and never uploaded, and
+the first visit downloads about 90 MB. It has no Word report. For
+laboratory work the local app,
+[`MFO::run_app()`](https://jorgedelro.github.io/MFO/reference/run_app.md),
+is recommended.
+
 ![The Results tab of the app with the example data: fat and carbohydrate
 oxidation against %VO₂max with the Fatmax zone, and the table of
 results.](reference/figures/README-app-results.png)
@@ -327,6 +335,8 @@ Shiny app that runs the workflow locally.
 
 - [`run_app()`](https://jorgedelro.github.io/MFO/reference/run_app.md) :
   Run the MFO Shiny app
+- [`MFO_app()`](https://jorgedelro.github.io/MFO/reference/MFO_app.md) :
+  The MFO Shiny app as an object
 
 ## Zones and reference values
 

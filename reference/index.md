@@ -33,6 +33,8 @@ Shiny app that runs the workflow locally.
 
 - [`run_app()`](https://jorgedelro.github.io/MFO/reference/run_app.md) :
   Run the MFO Shiny app
+- [`MFO_app()`](https://jorgedelro.github.io/MFO/reference/MFO_app.md) :
+  The MFO Shiny app as an object
 
 ## Zones and reference values
 

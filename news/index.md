@@ -59,6 +59,18 @@
 
 ### New features
 
+- The app runs in the browser, without installing R, at
+  <https://jorgedelro.github.io/MFO/app/> (shinylive, webR), built from
+  the package on main. Files are processed in the browser and never
+  uploaded; the first visit downloads about 90 MB; there is no Word
+  report there yet
+  ([\#55](https://github.com/JorgeDelro/MFO/issues/55)). The new
+  exported `MFO_app(web = FALSE)` returns the app object that
+  [`run_app()`](https://jorgedelro.github.io/MFO/reference/run_app.md)
+  runs, for an `app.R` file; `web = TRUE` gives the in-browser version,
+  with a notice, Inter from the files of the page and no Word button.
+  The local app stays the recommended one for laboratory work (SPEC 10).
+
 - The app has a dark mode (switch in the navbar): the interface follows
   Bootstrap’s colour modes and the plots a light or dark theme with a
   transparent background; reports and downloaded figures stay light.

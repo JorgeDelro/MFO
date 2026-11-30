@@ -94,6 +94,21 @@ manual</a> explains every option, output and warning of each tab.</p>
 <p>The interface is in English.</p>
 </div>
 <div class="section level2">
+<h2 id="the-app-in-the-browser">The app in the browser<a class="anchor" aria-label="anchor" href="#the-app-in-the-browser"></a>
+</h2>
+<p>The same app runs in the browser, without installing R, at <a href="https://jorgedelro.github.io/MFO/app/" class="uri">https://jorgedelro.github.io/MFO/app/</a>. It is built from
+the package on the main branch of GitHub with shinylive: R itself runs
+inside the browser (WebAssembly), so the files you choose are processed
+there and never uploaded; the page only downloads its own code from that
+site. The first visit downloads about 90 MB and takes some seconds to
+start; intervals with B = 2000 take about five times longer than in the
+local app. The Word report is not available there (the HTML report and
+Save as PDF are).</p>
+<p>For laboratory work the local app, <code><a href="../reference/run_app.html">run_app()</a></code>, is
+recommended: it is faster, has the Word report, and runs the version of
+the package you installed and cite.</p>
+</div>
+<div class="section level2">
 <h2 id="your-data-stay-on-your-computer">Your data stay on your computer<a class="anchor" aria-label="anchor" href="#your-data-stay-on-your-computer"></a>
 </h2>
 <p><code><a href="../reference/run_app.html">run_app()</a></code> starts the app on your own computer, and the
@@ -102,9 +117,10 @@ that way:</p>
 <ul>
 <li>
 <strong>Do not deploy the app on a public server with participant
-data.</strong> The 0.3.0 release is meant for local use only. A public
-demonstration, if one is ever offered, will work with simulated or
-example data and without file uploads.</li>
+data.</strong> On a server, uploaded files leave your computer. The
+in-browser version above is not a server: R runs in your browser and the
+files stay there. <code><a href="../reference/MFO_app.html">MFO_app()</a></code> returns the app object for an
+<code>app.R</code> file, if you need one.</li>
 <li>
 <strong>Use codes, not names.</strong> The group table and the
 report identify a participant only by a code of letters, digits,
