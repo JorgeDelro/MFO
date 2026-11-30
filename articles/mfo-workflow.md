@@ -672,16 +672,27 @@ With `MFO_protocol("relative")` a `Load` column in W is divided by
 [`VO2max_from_test()`](https://jorgedelro.github.io/MFO/reference/VO2max_from_test.md)
 takes the same rolling-mean VO₂max as
 [`MFO()`](https://jorgedelro.github.io/MFO/reference/MFO.md) and checks
-whether the graded test was maximal with the criteria reviewed by Howley
-et al. ([1995](#ref-howley1995)): a plateau of VO₂ between the last two
-stages (an increase below 150 mL/min, the threshold of Taylor et
-al. 1955 as reported by Howley et al. ([1995](#ref-howley1995))), the
-peak RER and the peak heart rate relative to the predicted HRmax (208 −
-0.7 × age by default, Tanaka et al. ([2001](#ref-tanaka2001));
-optionally 220 − age, the equation in common use that Tanaka et al.
-([2001](#ref-tanaka2001)) revisit). The value is labelled “VO2max” with
-a plateau, or without one when both RER and heart rate meet their
-thresholds, and “VO2peak” otherwise. The heart-rate criterion needs
+whether the graded test was maximal with three criteria: a plateau of
+VO₂ between the last two stages (an increase of at most 150 mL/min, the
+threshold of Taylor et al. 1955 as reported by Howley et al.
+([1995](#ref-howley1995))), a peak RER of at least 1.10, and a peak
+heart rate within 10 bpm of the predicted HRmax (208 − 0.7 × age by
+default, Tanaka et al. ([2001](#ref-tanaka2001)); optionally 220 − age,
+the equation in common use that Tanaka et al. ([2001](#ref-tanaka2001))
+revisit). `hr_criterion = "percent"` uses instead at least `hr_percent`
+% of the predicted HRmax (90 % by default). The value is labelled
+“VO2max” with a plateau, or without one when both RER and heart rate
+meet their thresholds, and “VO2peak” otherwise.
+
+These are the criteria used most often in the literature, not validated
+thresholds: Midgley et al. ([2007](#ref-midgley2007)) (Table I) counted
+the criteria of 29 studies published in *Med Sci Sports Exerc* in
+1993–94 (the survey of Howley et al. ([1995](#ref-howley1995))), 39
+published there in 2005–06 and 207 published in four journals in
+2005–06. RER ≥ 1.10 and a plateau ≤ 150 mL/min were the most frequent,
+and for heart rate “within 10 bpm of the age-predicted HRmax”, followed
+by “≥ 90 %”. A “VO2max” label therefore says that the usual criteria are
+met, not that a true maximum was proven. The heart-rate criterion needs
 `age`; the example participant is taken as 30 years old here.
 
 ``` r
@@ -691,7 +702,7 @@ VO2max_from_test(VO2max_df, step_time = 20, age = 30)
 #> <MFO_VO2max> VO2max = 3315.0 ml/min (highest 40-s mean)
 #>   plateau  not met        value 247, threshold 150
 #>   RER      met            value 1.16, threshold 1.1
-#>   HR       met            value 0.987, threshold 0.9
+#>   HR       met            value 184.65, threshold 177
 ```
 
 [`MFO()`](https://jorgedelro.github.io/MFO/reference/MFO.md) returns the
@@ -1075,6 +1086,11 @@ Maximal Fat Oxidation Assessment in Pre-Diabetes/Type 2 Diabetes.”
 Maunder, E., D. J. Plews, and A. E. Kilding. 2018. “Contextualising
 Maximal Fat Oxidation During Exercise: Determinants and Normative
 Values.” *Frontiers in Physiology* 9: 599.
+
+Midgley, A. W., L. R. McNaughton, R. Polman, and D. Marchant. 2007.
+“Criteria for Determination of Maximal Oxygen Uptake: A Brief Critique
+and Recommendations for Future Research.” *Sports Medicine* 37 (12):
+1019–28. <https://doi.org/10.2165/00007256-200737120-00002>.
 
 Pérez-Martín, A., M. Dumortier, E. Raynaud, et al. 2001. “Balance of
 Substrate Oxidation During Submaximal Exercise in Lean and Obese

@@ -214,6 +214,6 @@ if (requireNamespace("spiro", quietly = TRUE)) {
 #> <MFO_VO2max> VO2peak = 4727.2 ml/min (highest 30-s mean)
 #>   plateau  not met        value 1655.019, threshold 150
 #>   RER      not met        value 0.991, threshold 1.1
-#>   HR       not evaluated  value NA, threshold 0.9
+#>   HR       not evaluated  value NA, threshold NA
 # }
 ```
