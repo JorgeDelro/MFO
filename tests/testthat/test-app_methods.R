@@ -21,7 +21,9 @@ test_that("the default analysis gives the approved paragraph", {
   expect_true(.has(m, "over the last 60 s of each 180-s step."))
   expect_true(.has(m, "stoichiometric equations of Frayn (1983), assuming negligible protein oxidation."))
   expect_true(.has(m, "Negative fat oxidation values were set to zero."))
-  expect_true(.has(m, "highest 40-s rolling mean of VO\u2082 in the graded test and was labelled VO\u2082max according to Howley et al. (1995)."))
+  expect_true(.has(m, paste("highest 40-s rolling mean of VO\u2082 in the graded test and was labelled",
+                        "VO\u2082max or VO\u2082peak by the criteria most commonly used in the literature",
+                        "(Howley et al., 1995; Midgley et al., 2007).")))
   expect_true(.has(m, "determined from a third-degree polynomial fitted to fat oxidation against % VO\u2082max."))
   expect_true(.has(m, "at least 90 % of MFO (Achten et al., 2002)"))
   expect_true(.has(m, "(Brooks and Mercier, 1994)"))
@@ -30,7 +32,7 @@ test_that("the default analysis gives the approved paragraph", {
   expect_false(.has(m, "confidence intervals"))
   expect_false(grepl("seed|commit", m$text))
   expect_true(grepl("^Fernandez-Santos JR", m$references[1]))
-  expect_true(.ref(m, "Frayn KN (1983)") && .ref(m, "Howley ET") && .ref(m, "Achten J") &&
+  expect_true(.ref(m, "Frayn KN (1983)") && .ref(m, "Howley ET") && .ref(m, "Midgley AW") && .ref(m, "Achten J") &&
               .ref(m, "Brooks GA") && .ref(m, "Chenevière X"))
   expect_false(.ref(m, "Péronnet") || .ref(m, "Gelman") || .ref(m, "Davison"))
 })
@@ -66,6 +68,7 @@ test_that("each option changes its own sentence", {
   m <- .app_methods(.fake_analysis(vo2max_source = "value"))
   expect_true(.has(m, "VO\u2082max (3012 mL/min) was measured in a separate test."))
   expect_false(.ref(m, "Howley"))
+  expect_false(.ref(m, "Midgley"))
   m <- .app_methods(.fake_analysis(type = "step_variable", step_duration = "300, 180"))
   expect_true(.has(m, "of each step (step durations: 300, 180 s, the last one repeated)."))
   m <- .app_methods(.fake_analysis(type = "ramp", ramp_window = 30, ramp_step = 15))
@@ -78,7 +81,9 @@ test_that("intervals and zones sentences, with their sources", {
   a <- .fake_analysis()
   m <- .app_methods(a, ci = list(type = "parametric", B = 2000, conf = 0.95, seed = 7))
   expect_true(.has(m, "95 % confidence intervals were obtained by a parametric bootstrap with σ drawn from its posterior under a flat prior (Gelman et al., 2013) with 2000 replicates."))
-  expect_false(.has(m, "7"))
+  # the seed goes in the footer, not in the paragraph ("2007" of a citation is not it)
+  expect_false(.has(m, "seed"))
+  expect_false(.has(m, " 7"))
   m <- .app_methods(a, ci = list(type = "bootstrap", B = 500, conf = 0.9))
   expect_true(.has(m, "90 % confidence intervals were obtained by a bootstrap of the modified residuals (Davison and Hinkley, 1997) with 500 replicates."))
   zn <- function(...) utils::modifyList(list(HRmax = 185, HRmax_source = "measured",

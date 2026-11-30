@@ -33,6 +33,10 @@
                     "gaseous exchange. J Appl Physiol 55:628-634. doi:10.1152/jappl.1983.55.2.628"),
   gelman2013 = paste("Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB (2013).",
                      "Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC."),
+  midgley2007 = paste("Midgley AW, McNaughton LR, Polman R, Marchant D (2007). Criteria for",
+                      "determination of maximal oxygen uptake: a brief critique and",
+                      "recommendations for future research. Sports Med 37(12):1019-1028.",
+                      "doi:10.2165/00007256-200737120-00002"),
   howley1995 = paste("Howley ET, Bassett DR, Welch HG (1995). Criteria for maximal oxygen uptake:",
                      "review and commentary. Med Sci Sports Exerc 27(9):1292-1301.",
                      "doi:10.1249/00005768-199509000-00009"),
@@ -144,8 +148,9 @@
 
   if (identical(o$vo2max_source, "graded")) {
     add("VO\u2082max was the highest ", format(res$VO2max_window), "-s rolling mean of VO\u2082 in ",
-        "the graded test and was labelled ", sub("VO2", "VO\u2082", res$VO2max_type), " according to ",
-        cite("howley1995", "Howley et al. (1995)"), ".")
+        "the graded test and was labelled VO\u2082max or VO\u2082peak by the criteria most ",
+        "commonly used in the literature (", cite("howley1995", "Howley et al., 1995"), "; ",
+        cite("midgley2007", "Midgley et al., 2007"), ").")
   } else {
     add("VO\u2082max (", format(round(res$VO2max)), " mL/min) was measured in a separate test.")
   }

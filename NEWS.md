@@ -2,6 +2,20 @@
 
 ## Breaking changes
 
+* `VO2max_from_test()` (and the `VO2max_type` of `MFO()` and `MFOs()`)
+  changes its default heart-rate criterion from peak HR >= 90 % of the
+  predicted HRmax to peak HR within 10 bpm of it (at least HRmax - 10 bpm),
+  the most frequent criterion in Midgley et al. (2007, Table I). The new
+  argument `hr_criterion = c("within_10_bpm", "percent")` chooses it, and
+  `hr_percent` (default 90) replaces `HR_threshold` (a proportion, 0.90) for
+  the percentage criterion; the HR row of `criteria` is in bpm or in %. The
+  plateau and RER thresholds are now inclusive (<= 150 ml/min, >= 1.10), as
+  in that table. A participant aged 30 y (Tanaka HRmax 187 bpm) needed
+  >= 168 bpm and now needs >= 177 bpm. The methods paragraph of the app
+  says the value was labelled VO2max or VO2peak by the criteria most
+  commonly used in the literature (Howley et al., 1995; Midgley et al.,
+  2007) (SPEC 14, 19).
+
 * `MFO_kinetics()` fits the SIN model in g/min by default (`fit =
   "absolute"`, with MFO as a fourth parameter), as `MFOs(sin_fit =)` and the
   app; `fit = "normalised"` gives the fit of Chenevière et al. (2009) and of
@@ -106,15 +120,18 @@
   86.5 W, zone 44.4–122.8 W.
 
 * `VO2max_from_test()` returns VO2max (highest 30-s rolling mean, as in
-  `MFO()`) with maximality criteria: plateau (< 150 ml/min between the last
-  two stages), peak RER > 1.10 and peak HR >= 90 % of the predicted HRmax
-  (Tanaka 208 - 0.7 age by default, or Fox 220 - age; needs the new `age`
+  `MFO()`) with maximality criteria: plateau (<= 150 ml/min between the last
+  two stages), peak RER >= 1.10 and peak HR within 10 bpm of the predicted
+  HRmax, or >= `hr_percent` % of it with `hr_criterion = "percent"` (Tanaka
+  208 - 0.7 age by default, or Fox 220 - age; needs the new `age`
   argument). It is labelled `"VO2max"` with a plateau, or without one when
-  RER and HR are both met, and `"VO2peak"` otherwise. Criteria after
-  Howley, Bassett & Welch (1995), with the plateau threshold of Taylor et al.
-  (1955) they report; HRmax equation of Tanaka, Monahan & Seals (2001). The
-  Fox equation (220 - age) as the one in common use described by Tanaka et
-  al. The RER and HR thresholds are pending source verification. Thresholds are arguments (SPEC 14, 19). `MFO()`
+  RER and HR are both met, and `"VO2peak"` otherwise. These are the criteria
+  used most often in the literature (Midgley et al. 2007, Table I, including
+  the survey of Howley, Bassett & Welch 1995), not validated thresholds; the
+  plateau threshold is that of Taylor et al. (1955) as reported by Howley et
+  al. HRmax equation of Tanaka, Monahan & Seals (2001); the Fox equation
+  (220 - age) as the one in common use described by Tanaka et al.
+  Thresholds are arguments (SPEC 14, 19). `MFO()`
   and `MFOs()` gain `age` and return `VO2max_type` (and `MFO()`
   `VO2max_criteria`); `VO2max` also accepts a `VO2max_from_test()` result.
   Without `age`, `MFO()` says once per session that the HR criterion was not
