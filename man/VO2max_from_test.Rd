@@ -85,7 +85,9 @@ Criteria (thresholds are arguments):
 \item RER: the highest `window`-s mean RER is at least `RER_threshold`
   (1.10, the most frequent RER criterion in Midgley et al. 2007, Table I).
 \item HR: the highest `window`-s mean HR is within 10 bpm of the predicted
-  HRmax, that is at least HRmax - 10 bpm (`hr_criterion = "within_10_bpm"`,
+  HRmax, that is at least HRmax - 10 bpm (`hr_criterion = "within_10_bpm"`;
+  the +/-10 bpm of Midgley et al., Table I, is read here as peak HR >= predicted
+  HRmax - 10, so a peak HR above the prediction also meets it;
   the most frequent HR criterion in Midgley et al. 2007, Table I), or at
   least `hr_percent` \% of it (`"percent"`, 90 \% by default, the next
   most frequent). Needs `age`; without it the criterion is not evaluated

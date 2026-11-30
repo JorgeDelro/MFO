@@ -11,7 +11,10 @@
   the percentage criterion; the HR row of `criteria` is in bpm or in %. The
   plateau and RER thresholds are now inclusive (<= 150 ml/min, >= 1.10), as
   in that table. A participant aged 30 y (Tanaka HRmax 187 bpm) needed
-  >= 168 bpm and now needs >= 177 bpm (SPEC 14, 19).
+  >= 168 bpm and now needs >= 177 bpm. The methods paragraph of the app
+  says the value was labelled VO2max or VO2peak by the criteria most
+  commonly used in the literature (Howley et al., 1995; Midgley et al.,
+  2007) (SPEC 14, 19).
 
 * `MFO_kinetics()` fits the SIN model in g/min by default (`fit =
   "absolute"`, with MFO as a fourth parameter), as `MFOs(sin_fit =)` and the
