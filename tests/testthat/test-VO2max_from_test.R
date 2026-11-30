@@ -31,15 +31,44 @@ test_that("criteria are computed from the last stages, peak RER and peak HR", {
   expect_equal(cr$value[cr$criterion == "RER"], .roll2(g$RER))
   # Tanaka: 208 - 0.7 * 30 = 187 bpm
   expect_equal(v$HRmax_predicted, 187)
-  expect_equal(cr$value[cr$criterion == "HR"], .roll2(g$HR) / 187)
+  # HR within 10 bpm (default): peak HR against 187 - 10 = 177 bpm
+  expect_equal(v$hr_criterion, "within_10_bpm")
+  expect_equal(cr$value[cr$criterion == "HR"], .roll2(g$HR))
+  expect_equal(cr$threshold[cr$criterion == "HR"], 177)
+  # HR as a percentage of the predicted HRmax
+  p <- .v(age = 30, hr_criterion = "percent")$criteria
+  expect_equal(p$value[p$criterion == "HR"], 100 * .roll2(g$HR) / 187)
+  expect_equal(p$threshold[p$criterion == "HR"], 90)
   expect_equal(.v(age = 30, HRmax_formula = "fox")$HRmax_predicted, 190)
+})
+
+test_that("thresholds are inclusive, as in Midgley et al. (2007), Table I", {
+  # Hand-made test: stages at 100 and 200 W, VO2 +150 ml/min between them
+  # (plateau <= 150 met), peak RER exactly 1.10, peak HR exactly predicted
+  # HRmax - 10 (Tanaka at 40 y: 208 - 28 = 180, so 170 bpm) or 90 % of it
+  # (162 bpm). Expected values by hand from the definitions.
+  g <- data.frame(Load = rep(c(100, 200), each = 3),
+                  VO2 = rep(c(3000, 3150), each = 3),
+                  RER = c(1, 1, 1, 1.1, 1.1, 1.1), HR = c(rep(150, 3), rep(170, 3)))
+  v <- VO2max_from_test(g, step_time = 20, window = 60, age = 40)
+  expect_equal(v$criteria$met, c(TRUE, TRUE, TRUE))
+  g$HR[4:6] <- 162
+  v <- VO2max_from_test(g, step_time = 20, window = 60, age = 40,
+                        hr_criterion = "percent")
+  expect_true(v$criteria$met[v$criteria$criterion == "HR"])
+  expect_false(VO2max_from_test(g, step_time = 20, window = 60, age = 40)$criteria$met[3])
+  expect_error(VO2max_from_test(g, 20, age = 40, hr_percent = 0), "hr_percent")
+  expect_error(VO2max_from_test(g, 20, age = 40, hr_criterion = "x"), "should be one of")
 })
 
 test_that("the label follows the plateau, or RER and HR together", {
   # Example: plateau not met (+247 ml/min), RER and HR met at age 30
   expect_equal(.v(age = 30)$type, "VO2max")
   expect_equal(.v(age = 30, RER_threshold = 1.2)$type, "VO2peak")
-  expect_equal(.v(age = 30, HR_threshold = 1)$type, "VO2peak")
+  expect_equal(.v(age = 30, hr_criterion = "percent", hr_percent = 100)$type, "VO2peak")
+  # peak HR 184.65 bpm: within 10 bpm of 187 (Tanaka, 30 y), not of
+  # 195 (Fox, 25 y: threshold 185)
+  expect_equal(.v(age = 25, HRmax_formula = "fox")$type, "VO2peak")
   # a looser plateau threshold labels VO2max without RER/HR
   expect_equal(suppressWarnings(.v(plateau_threshold = 300))$type, "VO2max")
 })

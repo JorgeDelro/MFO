@@ -380,7 +380,8 @@ MFO <- function(step_time,
     vo2 <- .vo2max_test(db_graded, step_time = step_time, window = vo2max_window,
                         age = age, HRmax_formula = "tanaka",
                         plateau_threshold = 150, RER_threshold = 1.10,
-                        HR_threshold = 0.90, warn_age = FALSE)
+                        hr_criterion = "within_10_bpm", hr_percent = 90,
+                        warn_age = FALSE)
     if (is.null(age)) .age_default_message()
   } else {
     stop("You must provide a VO2max value using db_graded or VO2max arguments.")
