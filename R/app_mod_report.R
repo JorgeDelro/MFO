@@ -25,7 +25,7 @@ Shiny.addCustomMessageHandler('mfo-print', function(m) {
 });
 "
 
-.mod_report_ui <- function(id) {
+.mod_report_ui <- function(id, web = FALSE) {
   ns <- shiny::NS(id)
   t <- function(key) .tr(key)
   shiny::tagList(
@@ -45,8 +45,11 @@ Shiny.addCustomMessageHandler('mfo-print', function(m) {
                                            icon = shiny::icon("print")))
         ),
         shiny::helpText(t("rep.print.help")),
-        # Word, with officer in Suggests (Jorge, 2026-11-25)
-        if (requireNamespace("officer", quietly = TRUE)) {
+        # Word, with officer in Suggests (Jorge, 2026-11-25); not in the
+        # in-browser app, where it crashes the page (#55; Jorge, 2026-11-30)
+        if (web) {
+          shiny::helpText(t("rep.docx.web"))
+        } else if (requireNamespace("officer", quietly = TRUE)) {
           .app_outline(shiny::downloadButton(ns("report_docx"), t("rep.download_docx")))
         } else {
           shiny::helpText(t("rep.docx.missing"))

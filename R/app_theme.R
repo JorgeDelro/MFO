@@ -6,8 +6,13 @@
 .app_colours <- c(primary = "#6C63FF", secondary = "#A8A4CE", success = "#57CC99",
                   info = "#80B3FF", warning = "#FFD166", danger = "#EF476F")
 
+# font: TRUE (Inter from Google Fonts, cached by bslib), FALSE (system
+# font) or "files" (Inter declared by fonts/font.css of the page, for the
+# in-browser app, which cannot download after its load)
 .app_theme <- function(font = TRUE) {
-  family <- if (font) {
+  family <- if (identical(font, "files")) {
+    bslib::font_collection("Inter", "system-ui", "sans-serif")
+  } else if (isTRUE(font)) {
     bslib::font_collection(bslib::font_google("Inter", local = TRUE), "system-ui",
                            "sans-serif")
   } else {
