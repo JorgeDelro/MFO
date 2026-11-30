@@ -45,3 +45,44 @@ jobs:
           clean: false
           branch: gh-pages
           folder: pkgdown-site
+
+  # The app in the browser (shinylive), published at /MFO/app/ from the MFO
+  # of this commit of main as built for WebAssembly by r-universe
+  # (Jorge, 2026-11-30). shinylive/build.R waits for that build, exports the
+  # app and fails unless the page bundles this commit.
+  shinylive:
+    needs: pkgdown
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    # a newer push to main replaces a run still waiting for r-universe
+    concurrency:
+      group: shinylive
+      cancel-in-progress: true
+    timeout-minutes: 120
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::shinylive, any::jsonlite, any::shiny, any::bslib, any::htmltools, any::spiro, deps::.
+          dependencies: '"hard"'
+          install-pandoc: false
+
+      - name: Build the app from MFO ${{ github.sha }} and check the commit
+        run: Rscript shinylive/build.R "${{ github.sha }}" shinylive-site
+
+      - name: Deploy the app to GitHub pages 🚀
+        uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f # v4.8.0
+        with:
+          clean: true
+          branch: gh-pages
+          folder: shinylive-site
+          target-folder: app
