@@ -31,15 +31,30 @@ MFO::run_app()
 
 The interface is in English.
 
+## The app in the browser
+
+The same app runs in the browser, without installing R, at
+<https://jorgedelro.github.io/MFO/app/>. It is built from the package on the main branch of
+GitHub with shinylive: R itself runs inside the browser (WebAssembly), so
+the files you choose are processed there and never uploaded; the page only
+downloads its own code from that site. The first visit downloads about
+90 MB and takes some seconds to start; intervals with B = 2000 take about
+five times longer than in the local app. The Word report is not available
+there (the HTML report and Save as PDF are).
+
+For laboratory work the local app, `run_app()`, is recommended: it is
+faster, has the Word report, and runs the version of the package you
+installed and cite.
+
 ## Your data stay on your computer
 
 `run_app()` starts the app on your own computer, and the files you upload
 are read there; nothing is sent to any server. Keep it that way:
 
-- **Do not deploy the app on a public server with participant data.** The
-  0.3.0 release is meant for local use only. A public demonstration, if one
-  is ever offered, will work with simulated or example data and without file
-  uploads.
+- **Do not deploy the app on a public server with participant data.** On a
+  server, uploaded files leave your computer. The in-browser version above
+  is not a server: R runs in your browser and the files stay there.
+  `MFO_app()` returns the app object for an `app.R` file, if you need one.
 - **Use codes, not names.** The group table and the report identify a
   participant only by a code of letters, digits, `_` and `-` (up to 20
   characters); anything else, such as a name or an e-mail address, is

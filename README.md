@@ -130,6 +130,12 @@ paragraph, and compute the test-retest reliability of your lab from the
 group table. It only calls the functions of the package, so its results
 are those of `MFO()`. See `vignette("app", package = "MFO")`.
 
+To try the app without installing anything, open the [in-browser
+version](https://jorgedelro.github.io/MFO/app/): R runs inside your browser
+(WebAssembly), files are processed there and never uploaded, and the
+first visit downloads about 90 MB. It has no Word report. For laboratory
+work the local app, `MFO::run_app()`, is recommended.
+
 <figure>
 <img src="man/figures/README-app-results.png"
 alt="The Results tab of the app with the example data: fat and carbohydrate oxidation against %VO₂max with the Fatmax zone, and the table of results." />

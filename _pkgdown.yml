@@ -56,6 +56,7 @@ reference:
   desc: Shiny app that runs the workflow locally.
   contents:
   - run_app
+  - MFO_app
 - title: Zones and reference values
   desc: >
     Fatmax zone in heart rate, range for obesity (Chávez-Guevara et al., 2023)
