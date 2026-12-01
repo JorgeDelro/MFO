@@ -34,6 +34,14 @@ test_that("MFO_app() returns the app; web = TRUE is the in-browser version", {
   expect_match(web, "Word report: use the local app (MFO::run_app()).", fixed = TRUE)
   expect_no_match(web, "The app runs on your computer")
   expect_match(web, sprintf("MFO %s", utils::packageVersion("MFO")), fixed = TRUE)
+  # downloads go through fetch() and a blob: the network gives the 404 page
+  # of the site (Jorge, 2026-12-01); the local app keeps plain links
+  head <- as.character(ui$head)
+  expect_match(head, "a.shiny-download-link", fixed = TRUE)
+  expect_match(head, "URL.createObjectURL", fixed = TRUE)
+  expect_match(head, "'The download failed. Reload the page and try again", fixed = TRUE)
+  local <- htmltools::renderTags(.app_ui(list(QUERY_STRING = "")))
+  expect_no_match(as.character(local$head), "createObjectURL", fixed = TRUE)
   # the theme names Inter without downloading it
   th <- .app_theme(font = "files")
   expect_match(bslib::bs_get_variables(th, "font-family-base"), "Inter")

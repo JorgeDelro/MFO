@@ -304,6 +304,15 @@
 
 ## Bug fixes
 
+* No download of the in-browser app worked (report, figures, step and
+  group tables, templates): Chrome sends a download link straight to the
+  network, which returned the 404 page of the site saved as
+  `<button>.html`. In `MFO_app(web = TRUE)` a click now fetches the file
+  through the shinylive service worker and hands it to the browser with the
+  name of the download handler; the local app is unchanged. After every
+  deployment, `shinylive/check_downloads.R` clicks each download of the
+  published page and fails the workflow if one does not give its file.
+
 * `method = "P2"` returned the vertex of the parabola as Fatmax even when
   its curvature was positive, i.e. a minimum of fat oxidation (#38; affects
   0.2.1 and earlier). Without a maximum (curvature >= 0 or NA coefficients)
