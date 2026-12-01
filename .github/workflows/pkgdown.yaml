@@ -72,7 +72,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          packages: any::shinylive, any::jsonlite, any::shiny, any::bslib, any::htmltools, any::spiro, deps::.
+          packages: any::shinylive, any::jsonlite, any::shiny, any::bslib, any::htmltools, any::spiro, any::chromote, deps::.
           dependencies: '"hard"'
           install-pandoc: false
 
@@ -86,3 +86,8 @@ jobs:
           branch: gh-pages
           folder: shinylive-site
           target-folder: app
+
+      # Every download of the published page, clicked as a user (Jorge,
+      # 2026-12-01): waits until GitHub pages serves this commit
+      - name: Check the downloads of the published app
+        run: Rscript shinylive/check_downloads.R "https://jorgedelro.github.io/MFO/app/" "${{ github.sha }}"
